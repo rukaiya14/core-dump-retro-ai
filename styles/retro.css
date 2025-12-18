@@ -1,0 +1,541 @@
+/* Retro Terminal CSS - 80s/90s Crash Console Aesthetic */
+
+/* Import retro monospace font */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap');
+
+/* CSS Variables for easy theme switching */
+:root {
+  --bg-color: #000000;
+  --text-color: #00ff00;
+  --text-dim: #008800;
+  --border-color: #00ff00;
+  --error-color: #ff0000;
+  --warning-color: #ffaa00;
+  --success-color: #00ff00;
+  --highlight-color: #00ffff;
+  --button-bg: #001100;
+  --button-hover: #003300;
+  --modal-bg: #001100;
+}
+
+/* Alternative amber theme (uncomment to use) */
+/*
+:root {
+  --bg-color: #000000;
+  --text-color: #ffb000;
+  --text-dim: #aa7700;
+  --border-color: #ffb000;
+  --error-color: #ff0000;
+  --warning-color: #ff6600;
+  --success-color: #00ff00;
+  --highlight-color: #ffff00;
+  --button-bg: #221100;
+  --button-hover: #443300;
+  --modal-bg: #221100;
+}
+*/
+
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.4;
+  overflow-x: hidden;
+  font-size: 14px;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.97; }
+  50% { opacity: 1; }
+  100% { opacity: 0.97; }
+}
+
+/* Terminal Container */
+.terminal-container {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 20px;
+  border: 2px solid var(--border-color);
+  box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+}
+
+/* Header */
+.terminal-header {
+  margin-bottom: 20px;
+}
+
+.ascii-border-top,
+.ascii-border-bottom {
+  color: var(--border-color);
+  white-space: pre;
+  font-size: 12px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Main Content */
+.terminal-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+/* Section Titles */
+.section-title {
+  color: var(--highlight-color);
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 10px;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+.subsection-title {
+  color: var(--text-dim);
+  font-size: 13px;
+  margin: 15px 0 8px 0;
+  font-weight: bold;
+}
+
+/* Crash Panel */
+.crash-panel {
+  border: 1px solid var(--border-color);
+  padding: 15px;
+  background-color: rgba(0, 255, 0, 0.02);
+}
+
+.error-message {
+  color: var(--error-color);
+  font-weight: bold;
+  font-size: 15px;
+  margin-bottom: 15px;
+  padding: 10px;
+  border: 1px solid var(--error-color);
+  background-color: rgba(255, 0, 0, 0.05);
+  text-transform: uppercase;
+}
+
+.crash-details {
+  margin-top: 15px;
+}
+
+/* Registers */
+.register-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.register-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 10px;
+  background-color: rgba(0, 255, 0, 0.05);
+  border-left: 2px solid var(--text-dim);
+}
+
+.register-name {
+  color: var(--text-color);
+  font-weight: bold;
+}
+
+.register-value {
+  color: var(--highlight-color);
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* Memory Dump */
+.memory-grid {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.memory-row {
+  display: flex;
+  padding: 3px 5px;
+  border-bottom: 1px solid rgba(0, 255, 0, 0.1);
+}
+
+.memory-row:hover {
+  background-color: rgba(0, 255, 0, 0.05);
+}
+
+.memory-address {
+  color: var(--text-dim);
+  width: 120px;
+  flex-shrink: 0;
+}
+
+.memory-value {
+  color: var(--text-color);
+  flex: 1;
+}
+
+.memory-annotation {
+  color: var(--warning-color);
+  margin-left: 10px;
+  font-style: italic;
+}
+
+/* Stack Trace */
+.stack-list {
+  margin-top: 8px;
+}
+
+.stack-frame {
+  padding: 5px 10px;
+  margin-bottom: 3px;
+  border-left: 3px solid var(--text-dim);
+  background-color: rgba(0, 255, 0, 0.03);
+}
+
+.stack-frame.relevant {
+  border-left-color: var(--warning-color);
+  background-color: rgba(255, 170, 0, 0.05);
+}
+
+.stack-function {
+  color: var(--text-color);
+  font-weight: bold;
+}
+
+.stack-address {
+  color: var(--text-dim);
+  margin-left: 10px;
+}
+
+.stack-note {
+  color: var(--warning-color);
+  margin-left: 10px;
+  font-style: italic;
+}
+
+/* Diagnosis Panel */
+.diagnosis-panel {
+  border: 1px solid var(--border-color);
+  padding: 15px;
+  background-color: rgba(0, 255, 0, 0.02);
+}
+
+.instruction-text {
+  color: var(--text-dim);
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.diagnosis-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.diagnosis-btn {
+  background-color: var(--button-bg);
+  color: var(--text-color);
+  border: 2px solid var(--border-color);
+  padding: 12px 20px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.diagnosis-btn:hover {
+  background-color: var(--button-hover);
+  box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+.diagnosis-btn:active {
+  transform: translateY(0);
+}
+
+.diagnosis-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.feedback-message {
+  margin-top: 15px;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  min-height: 40px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.feedback-message.correct {
+  color: var(--success-color);
+  border-color: var(--success-color);
+  background-color: rgba(0, 255, 0, 0.05);
+}
+
+.feedback-message.incorrect {
+  color: var(--error-color);
+  border-color: var(--error-color);
+  background-color: rgba(255, 0, 0, 0.05);
+}
+
+/* AI Panel */
+.ai-panel {
+  border: 1px solid var(--border-color);
+  padding: 15px;
+  background-color: rgba(0, 255, 0, 0.02);
+}
+
+.ai-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background-color: rgba(0, 255, 0, 0.05);
+  border-left: 3px solid var(--text-dim);
+}
+
+.stat-label {
+  color: var(--text-dim);
+  font-weight: bold;
+}
+
+.stat-value {
+  color: var(--highlight-color);
+  font-weight: bold;
+}
+
+.ai-explanation {
+  margin-top: 15px;
+}
+
+.explanation-text {
+  color: var(--text-color);
+  padding: 10px;
+  background-color: rgba(0, 255, 0, 0.03);
+  border-left: 3px solid var(--highlight-color);
+  line-height: 1.6;
+}
+
+/* Footer */
+.terminal-footer {
+  margin-top: 20px;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background-color: var(--modal-bg);
+  border: 3px solid var(--border-color);
+  padding: 30px;
+  max-width: 600px;
+  width: 90%;
+  box-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
+}
+
+.modal-header {
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--highlight-color);
+  letter-spacing: 3px;
+}
+
+.modal-body {
+  margin-bottom: 20px;
+  line-height: 1.8;
+  color: var(--text-color);
+}
+
+.continue-btn {
+  width: 100%;
+  background-color: var(--button-bg);
+  color: var(--text-color);
+  border: 2px solid var(--border-color);
+  padding: 15px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.continue-btn:hover {
+  background-color: var(--button-hover);
+  box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  body {
+    font-size: 12px;
+  }
+
+  .terminal-container {
+    margin: 10px;
+    padding: 10px;
+  }
+
+  .diagnosis-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .register-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .ascii-border-top,
+  .ascii-border-bottom {
+    font-size: 8px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .crt-overlay {
+    animation: none;
+  }
+
+  .diagnosis-btn:hover {
+    transform: none;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .crt-overlay,
+  .diagnosis-panel,
+  .terminal-footer {
+    display: none;
+  }
+}
+html, body {
+  background-color: #000000 !important;
+  color: #00ff00 !important;
+}
+/* ================================
+   TRUE 90s CRT MONITOR EFFECT
+================================ */
+
+/* Outer CRT shell (monitor darkness) */
+.crt-shell {
+  min-height: 100vh;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 255, 0, 0.06) 0%,
+    rgba(0, 0, 0, 0.95) 70%
+  );
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 0;
+}
+
+/* Actual CRT screen */
+.terminal-container {
+  background-color: #000;
+  max-width: 900px;              /* FIXED 90s RESOLUTION */
+  width: 900px;
+  border-radius: 6px;
+  box-shadow:
+    0 0 30px rgba(0, 255, 0, 0.25),
+    inset 0 0 50px rgba(0, 255, 0, 0.08);
+  position: relative;
+}
+
+/* Phosphor glow */
+body {
+  text-shadow:
+    0 0 2px rgba(0, 255, 0, 0.6),
+    0 0 6px rgba(0, 255, 0, 0.25);
+}
+
+/* Softer scanlines (few, not many) */
+.crt-overlay {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.15) 2px,
+    transparent 4px,
+    transparent 8px
+  );
+  opacity: 0.35;
+}
+
+/* Vignette for screen edges */
+.terminal-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 60%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
+}
+/* === TRUE GREEN CRT SCANLINES === */
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 255, 0, 0.12),
+    rgba(0, 255, 0, 0.12) 1px,
+    rgba(0, 0, 0, 0.35) 3px,
+    rgba(0, 0, 0, 0.35) 6px
+  );
+
+  mix-blend-mode: screen;
+  opacity: 0.65;
+  animation: crt-flicker 0.12s infinite;
+}
+
+@keyframes crt-flicker {
+  0%   { opacity: 0.6; }
+  25%  { opacity: 0.7; }
+  50%  { opacity: 0.65; }
+  75%  { opacity: 0.75; }
+  100% { opacity: 0.62; }
+}

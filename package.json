@@ -1,0 +1,20 @@
+{
+  "name": "core-dump-saboteur-ai",
+  "version": "1.0.0",
+  "description": "Adaptive failure-generation AI for CORE DUMP retro debugging game",
+  "type": "module",
+  "main": "src/saboteur-ai.js",
+  "scripts": {
+    "demo": "node src/saboteur-demo.js",
+    "test": "node test/saboteur-ai.test.js"
+  },
+  "keywords": [
+    "game",
+    "ai",
+    "adaptive",
+    "debugging",
+    "retro"
+  ],
+  "author": "",
+  "license": "MIT"
+}

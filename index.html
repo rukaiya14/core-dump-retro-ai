@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="color-scheme" content="dark">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CORE DUMP - Retro Crash Debugger</title>
+  <link rel="stylesheet" href="styles/retro.css">
+</head>
+<body>
+  <div class="crt-shell">
+    <div class="crt-overlay"></div>
+
+    <div class="terminal-container">
+    <!-- Header -->
+    <div class="terminal-header">
+      <div class="ascii-border-top">
+╔════════════════════════════════════════════════════════════════════════════╗
+║                          CORE DUMP v1.0 - 1989                            ║
+║                     SYSTEM CRASH DIAGNOSTIC CONSOLE                        ║
+╚════════════════════════════════════════════════════════════════════════════╝
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="terminal-content">
+      <!-- Crash Display Panel -->
+      <div class="crash-panel">
+        <div class="section-title">═══ SYSTEM CRASH REPORT ═══</div>
+        
+        <div class="error-message" id="errorMessage">
+          Initializing diagnostic system...
+        </div>
+
+        <div class="crash-details">
+          <!-- Registers -->
+          <div class="registers-section">
+            <div class="subsection-title">▼ CPU REGISTERS</div>
+            <div id="registers" class="register-grid"></div>
+          </div>
+
+          <!-- Memory Dump -->
+          <div class="memory-section">
+            <div class="subsection-title">▼ MEMORY DUMP</div>
+            <div id="memoryDump" class="memory-grid"></div>
+          </div>
+
+          <!-- Stack Trace -->
+          <div class="stack-section">
+            <div class="subsection-title">▼ STACK TRACE</div>
+            <div id="stackTrace" class="stack-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diagnosis Panel -->
+      <div class="diagnosis-panel">
+        <div class="section-title">═══ DIAGNOSTIC OPTIONS ═══</div>
+        <div class="instruction-text">Select the root cause of this system failure:</div>
+        
+        <div id="diagnosisButtons" class="diagnosis-buttons">
+          <button class="diagnosis-btn" data-type="nullPointer">NULL POINTER DEREFERENCE</button>
+          <button class="diagnosis-btn" data-type="stackOverflow">STACK OVERFLOW</button>
+          <button class="diagnosis-btn" data-type="divisionByZero">DIVISION BY ZERO</button>
+          <button class="diagnosis-btn" data-type="bufferOverflow">BUFFER OVERFLOW</button>
+          <button class="diagnosis-btn" data-type="invalidOpcode">INVALID OPCODE</button>
+          <button class="diagnosis-btn" data-type="segmentationFault">SEGMENTATION FAULT</button>
+        </div>
+
+        <div id="feedback" class="feedback-message"></div>
+      </div>
+
+      <!-- AI Explainability Panel -->
+      <div class="ai-panel">
+        <div class="section-title">═══ ADAPTIVE AI STATUS ═══</div>
+        
+        <div class="ai-stats">
+          <div class="stat-row">
+            <span class="stat-label">Round:</span>
+            <span id="roundNumber" class="stat-value">0</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Score:</span>
+            <span id="score" class="stat-value">0/0</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Difficulty:</span>
+            <span id="difficulty" class="stat-value">1/5</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Misdirection:</span>
+            <span id="misdirection" class="stat-value">0%</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Red Herrings:</span>
+            <span id="redHerrings" class="stat-value">0</span>
+          </div>
+        </div>
+
+        <div class="ai-explanation">
+          <div class="subsection-title">▼ AI REASONING</div>
+          <div id="aiExplanation" class="explanation-text">
+            Initializing adaptive failure generation system...
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="terminal-footer">
+      <div class="ascii-border-bottom">
+╔════════════════════════════════════════════════════════════════════════════╗
+║  Press [SPACE] to continue  │  [R] to reset  │  [?] for help              ║
+╚════════════════════════════════════════════════════════════════════════════╝
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for feedback -->
+  <div id="resultModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header" id="modalHeader">RESULT</div>
+      <div class="modal-body" id="modalBody"></div>
+      <button id="continueBtn" class="continue-btn">CONTINUE [SPACE]</button>
+    </div>
+  </div>
+
+  <!-- Import existing logic (ES modules) -->
+     </div> <!-- end terminal-container -->
+  </div>   <!-- end crt-shell -->
+
+  <script type="module" src="scripts/app.js"></script>
+</body>
+</html>
